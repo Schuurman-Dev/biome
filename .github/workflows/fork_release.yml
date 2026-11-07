@@ -11,6 +11,10 @@ permissions:
 
 env:
   RUST_BACKTRACE: 1
+  # The equivalent of `fork/build.mjs --languages js,css --plugins --small`. JSON is always
+  # included. Files in any other language are skipped.
+  BIOME_FEATURES: js_embeds,lang_css,lang_js,module_graph,plugins,type_inference
+  CARGO_PROFILE_RELEASE_OPT_LEVEL: s
 
 jobs:
   version:
@@ -34,7 +38,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Build binary
-        run: cargo build -p biome_cli --release --target aarch64-apple-darwin
+        run: cargo build -p biome_cli --release --no-default-features --features "$BIOME_FEATURES" --target aarch64-apple-darwin
         env:
           RUSTFLAGS: '-C strip=symbols -C codegen-units=1'
           BIOME_VERSION: ${{ needs.version.outputs.version }}
@@ -74,7 +78,7 @@ jobs:
         if: matrix.code-target == 'linux-arm64'
         run: echo "JEMALLOC_SYS_WITH_LG_PAGE=16" >> "$GITHUB_ENV"
       - name: Build binary
-        run: cargo build -p biome_cli --release --target ${{ matrix.target }}
+        run: cargo build -p biome_cli --release --no-default-features --features "$BIOME_FEATURES" --target ${{ matrix.target }}
         env:
           RUSTFLAGS: '-C strip=symbols -C codegen-units=1'
           BIOME_VERSION: ${{ needs.version.outputs.version }}

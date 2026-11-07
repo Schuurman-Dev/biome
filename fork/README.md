@@ -81,7 +81,8 @@ binary. The wrapper depends on each binary under its upstream name
 ```
 
 To release, push a tag. `.github/workflows/fork_release.yml` builds darwin-arm64, linux-x64 and
-linux-arm64 (glibc) with upstream's release flags, then publishes the binaries and the wrapper:
+linux-arm64 (glibc) with JavaScript, CSS, JSON and GritQL plugins, optimized for size, then publishes
+the binaries and the wrapper. Add a language to its `BIOME_FEATURES` before a project needs it:
 
 ```shell
 git tag v2.6.4-baseline.2 && git push origin v2.6.4-baseline.2
